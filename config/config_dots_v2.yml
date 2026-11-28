@@ -35,10 +35,9 @@ algorithms:
 
   - id: DOTS-v2
     hparams:
-      constraint: [True]
-      inst_const: [True]
+      allow_instantaneous: [False]
       steps: [100]
-      nb_orderings: [10]
+      n_orderings: [10]
       nn_depth_mul: [3]
       batch_size: [1024]
       esw: [300]
