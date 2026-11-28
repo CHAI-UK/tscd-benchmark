@@ -1,0 +1,48 @@
+# DOTS (frozen paper code, dots/) vs DOTS-v2 (dots-causal from PyPI, dots_v2/) on small synthetic data.
+# Use it to check how a new dots-causal release compares with the paper version.
+# DOTS-v2 hyperparameters use the package's own argument names (see workflow/scripts/algorithms/dots_v2/README.md).
+data:
+  params:
+    n: [1000]
+    features: [3, 5]
+    n_lag: [1, 2]
+    seed:
+      id: [1, 2, 3]
+
+results:
+  name: dots_v2
+  plots: False
+  metrics:
+    - s_f1
+    - w_f1
+  repeats: 1
+
+algorithms:
+  - id: DOTS
+    hparams:
+      constraint: [True]
+      const_inst: [True]
+      steps: [100]
+      n_ord: [10]
+      nn_depth: [3]
+      batch_size: [1024]
+      early_stop: [300]
+      lr: [0.001]
+      norm: [True]
+    script:
+      file: dots/main.py
+      env: ../../envs/diffan.yml
+
+  - id: DOTS-v2
+    hparams:
+      constraint: [True]
+      inst_const: [True]
+      steps: [100]
+      nb_orderings: [10]
+      nn_depth_mul: [3]
+      batch_size: [1024]
+      esw: [300]
+      learning_rate: [0.001]
+    script:
+      file: dots_v2/main.py
+      env: ../../envs/dots_v2.yml

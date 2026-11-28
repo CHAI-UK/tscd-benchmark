@@ -25,7 +25,8 @@ url={https://openreview.net/forum?id=hWuTzqggSd}}
 
 | Method | Config `file` | Notes |
 |---|---|---|
-| **DOTS** (ours) | `dots/main.py` | Built on DiffAN; multiple orderings + soft voting + temporal constraints. See [its README](workflow/scripts/algorithms/dots/README.md). |
+| **DOTS** (ours) | `dots/main.py` | Built on DiffAN; multiple orderings + soft voting + temporal constraints. Frozen code used for the paper. See [its README](workflow/scripts/algorithms/dots/README.md). |
+| **DOTS-v2** (ours) | `dots_v2/main.py` | DOTS from the [`dots-causal`](https://pypi.org/project/dots-causal/) PyPI package, which keeps evolving; version pinned in `workflow/envs/dots_v2.yml`. See [its README](workflow/scripts/algorithms/dots_v2/README.md). |
 | DiffAN | `diffan/main.py` | Base method DOTS builds on (Sanchez et al., 2023), adapted from the [official implementation](https://github.com/vios-s/DiffAN). |
 | SCORE, CAM, DAS, NoGAM | `dodisc/dodiscover-main/dodisc.py` | Via [dodiscover](https://github.com/py-why/dodiscover); `param` selects the method. |
 | PCMCI, PCMCI+ | `tigramite/main.py` | Via [tigramite](https://github.com/jakobrunge/tigramite); `param` selects the variant. |
@@ -78,7 +79,7 @@ conda env create -f workflow/envs/tigramite.yml
 conda run -n tigramite pip install ./workflow/scripts/algorithms/tigramite/tigramite-master
 ```
 
-Environments for the remaining algorithms (`DOTS/DiffAN`, `TCDF`, `TiMINo`, …) are referenced **by path** in the configs and created automatically by Snakemake on first use (`--sdm conda`). The same applies to the lightweight `benchmark` env (`workflow/envs/benchmark.yml`), which the workflow uses for data preparation, evaluation and output processing — no manual setup needed.
+Environments for the remaining algorithms (`DOTS/DiffAN`, `DOTS-v2`, `TCDF`, `TiMINo`, …) are referenced **by path** in the configs and created automatically by Snakemake on first use (`--sdm conda`). The same applies to the lightweight `benchmark` env (`workflow/envs/benchmark.yml`), which the workflow uses for data preparation, evaluation and output processing — no manual setup needed.
 
 > For bit-for-bit replication of the paper's DiffAN/DOTS results, the exact (linux-64) environment export is kept in `workflow/envs/diffan-paper-linux64.yml`.
 
@@ -114,6 +115,8 @@ Each experiment is one config file; run it exactly like the quick start, swappin
 | `paper_ablation_softvote.yml` | DOTS ablation: soft-voting threshold (`theta`) | `dots_ablation_softvote.ipynb` |
 | `paper_ablation_lags.yml` | DOTS ablation: assumed lag vs. true lag | `dots_ablation_lags.ipynb` |
 | `paper_generate_data.yml` | (Helper) regenerates the synthetic data behind `data/ablation_lags/` | — |
+
+The `paper_*` configs use the frozen DOTS code in `workflow/scripts/algorithms/dots/`. DOTS-v2 (the `dots-causal` package) is not used by them; `config_dots_v2.yml` runs both versions side by side to compare a package release with the paper version.
 
 Notes:
 
