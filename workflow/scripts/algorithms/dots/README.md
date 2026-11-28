@@ -10,6 +10,8 @@ DOTS builds on the [DiffAN](../diffan) implementation (Sanchez et al., 2023): it
 
 The base DiffAN implementation lives in the sibling [`diffan/`](../diffan) directory and is treated as a separate, competing method in the benchmark. Only the code in this directory is specific to DOTS.
 
+This is the frozen code used for the paper and by the `paper_*` configs; keep it unchanged so results stay replicable. DOTS is also published on PyPI as [`dots-causal`](https://pypi.org/project/dots-causal/), which keeps evolving; the benchmark runs that version as **DOTS-v2** (see [`dots_v2/`](../dots_v2)).
+
 ## Files
 
 - `dots.py` — the `DOTS` model (subclass of `DiffAN`) plus the ordering-aggregation (soft voting) helpers.
