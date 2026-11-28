@@ -12,4 +12,4 @@ dependencies:
   - r-mgcv
   - pip
   - pip:
-      - dots-causal==0.1.0
+      - dots-causal==0.2.0
