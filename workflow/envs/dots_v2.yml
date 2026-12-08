@@ -2,14 +2,12 @@
 # Bump the dots-causal pin to adopt a new release. Snakemake builds an env once per
 # version of this file, so the version only changes when this file does; leaving it
 # unpinned would freeze whatever release was current on first build, differently on each machine.
-# R + mgcv are needed for the CAM pruning step. A GPU is used automatically when PyTorch detects CUDA.
+# A GPU is used automatically when PyTorch detects CUDA.
 name: dots_v2
 channels:
   - conda-forge
 dependencies:
   - python=3.11
-  - r-base
-  - r-mgcv
   - pip
   - pip:
-      - dots-causal==0.2.0
+      - dots-causal==0.3.0
